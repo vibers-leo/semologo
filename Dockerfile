@@ -8,6 +8,7 @@ RUN corepack enable
 WORKDIR /app
 # pnpm-workspace.yaml 을 빠뜨리면 allowBuilds 가 안 먹어 postinstall 이 차단된다
 COPY package.json pnpm-lock.yaml pnpm-workspace.yam[l] ./
+COPY vendor/ ./vendor/
 RUN printf '\nsupportedArchitectures:\n  os: [linux]\n  cpu: [current, x64]\n  libc: [glibc]\n' >> pnpm-workspace.yaml && pnpm install --frozen-lockfile
 
 FROM base AS builder
